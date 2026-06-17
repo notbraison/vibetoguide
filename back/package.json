@@ -1,0 +1,19 @@
+{
+  "name": "vibe2guidebakend",
+  "version": "1.0.0",
+  "description": "M-Pesa STK Push backend for Bun runtime",
+  "main": "server.js",
+  "scripts": {
+    "start": "bun start server.js",
+    "dev": "bun --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "sqlite": "^4.1.2",
+    "sqlite3": "^6.0.1"
+  }
+}

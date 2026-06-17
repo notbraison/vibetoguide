@@ -1,0 +1,86 @@
+@import "tailwindcss" source(none);
+@source "../src";
+
+@theme {
+  --color-forest: #1a5c2e;
+  --color-forest-deep: #14491f;
+  --color-forest-soft: #eff8f1;
+  --color-gold: #c9a84c;
+  --color-gold-soft: #f5ecd1;
+  --color-cream: #f9f7f4;
+  --color-ink: #111111;
+  --color-muted-ink: #4b5563;
+  --color-subtle-ink: #6b7280;
+  --color-success-bg: #eff8f1;
+  --color-success-border: #d8ead7;
+  --color-warning-bg: #fdf7e3;
+  --color-warning-border: #f0e3a8;
+  --color-error-bg: #fdecec;
+  --color-error-border: #f3c2c2;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Cormorant Garamond", "Playfair Display", Georgia,
+    serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .bg-page-gradient {
+    background-image: linear-gradient(135deg, #f7faf6 0%, #f8fbf6 45%, #eef6ef 100%);
+  }
+  .shadow-soft {
+    box-shadow: 0 1px 2px rgba(20, 73, 31, 0.04),
+      0 12px 40px -12px rgba(20, 73, 31, 0.12);
+  }
+  .shadow-lift {
+    box-shadow: 0 24px 60px -20px rgba(20, 73, 31, 0.22),
+      0 4px 12px rgba(20, 73, 31, 0.06);
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes slide-down {
+  from { transform: translateY(-12px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+.slide-down { animation: slide-down 0.45s ease-out both; }
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+.draw-check { animation: draw-check 0.7s ease-out 0.2s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .slide-down, .draw-check { animation: none !important; }
+  .draw-check { stroke-dashoffset: 0 !important; }
+}
